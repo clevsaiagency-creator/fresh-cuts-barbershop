@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Fresh Cuts Barbershop Turda — TOP 100 România. Programare rapidă, fără cozi, fără surprize.">
+<title>Fresh Cuts Barbershop — Turda</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,400&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --black: #0D0D0D;
+  --white: #F5F5F2;
+  --gray:  #E8E8E4;
+  --mid:   #888;
+  --border:#DDDDD8;
+  --cond:  'Barlow Condensed', sans-serif;
+  --body:  'Barlow', sans-serif;
+}
+
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--black);font-family:var(--body);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  display:grid;grid-template-columns:auto 1fr auto;
+  align-items:center;gap:24px;
+  padding:20px 48px;
+  transition:background 0.4s, padding 0.4s;
+}
+nav.solid{
+  background:rgba(245,245,242,0.96);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  padding:14px 48px;
+}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-logo img{height:34px;filter:brightness(0)}
+.nav-logo-txt{font-family:var(--cond);font-size:1.1rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase}
+/* Nav white when transparent (over hero) */
+nav:not(.solid) .nav-logo-txt{color:var(--white)}
+nav:not(.solid) .nav-logo img{filter:brightness(0) invert(1)}
+nav:not(.solid) .ham span{background:var(--white)}
+.nav-links{
+  display:flex;align-items:center;justify-content:center;gap:32px;list-style:none;
+}
+.nav-links a{
+  font-family:var(--cond);font-size:0.78rem;font-weight:600;
+  letter-spacing:0.12em;text-transform:uppercase;color:var(--mid);
+  transition:color 0.2s;
+}
+.nav-links a::before{content:'[ '}.nav-links a::after{content:' ]'}
+.nav-links a:hover{color:var(--black)}
+.nav-book{
+  background:var(--black);color:var(--white);
+  padding:11px 28px;font-family:var(--cond);font-size:0.82rem;font-weight:700;
+  letter-spacing:0.12em;text-transform:uppercase;
+  transition:background 0.2s,transform 0.2s;white-space:nowrap;
+}
+.nav-book:hover{background:#333;transform:translateY(-1px)}
+/* Mobile nav CTA — hidden on desktop */
+.nav-cta-mob{
+  display:none;
+  font-family:var(--cond);font-size:0.7rem;font-weight:700;letter-spacing:0.1em;
+  text-transform:uppercase;padding:8px 14px;white-space:nowrap;
+  background:var(--black);color:var(--white);transition:background 0.2s;
+}
+nav:not(.solid) .nav-cta-mob{background:var(--white);color:var(--black)}
+.nav-cta-mob:hover{opacity:0.8}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.ham span{display:block;width:24px;height:1.5px;background:var(--black);transition:transform 0.3s,opacity 0.3s}
+.ham.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.ham.open span:nth-child(2){opacity:0}
+.ham.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+/* Mobile menu */
+.mob-menu{
+  display:none;position:fixed;inset:0;z-index:800;
+  background:var(--white);flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  opacity:0;transition:opacity 0.3s;
+}
+.mob-menu.open{opacity:1}
+.mob-menu a{
+  font-family:var(--cond);font-size:2.8rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.06em;
+  padding:10px 0;color:var(--black);transition:color 0.2s;
+}
+.mob-menu a:hover{color:var(--mid)}
+.mob-menu .mob-book{
+  margin-top:28px;background:var(--black);color:var(--white);
+  padding:16px 48px;font-size:1rem;letter-spacing:0.14em;
+}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;position:relative;
+  display:flex;align-items:flex-end;overflow:hidden;
+  background:var(--black);
+}
+.hero-photo{
+  position:absolute;inset:0;
+}
+.hero-photo img{
+  width:100%;height:100%;object-fit:cover;object-position:center 20%;
+  opacity:0.5;filter:grayscale(100%);
+}
+/* Subtle gradient at bottom so text pops */
+.hero-photo::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(13,13,13,0.85) 0%, rgba(13,13,13,0.3) 50%, transparent 100%);
+}
+.hero-title-bg{
+  position:absolute;bottom:0;left:0;right:0;z-index:1;
+  font-family:var(--cond);font-weight:900;font-size:clamp(6rem,18vw,18rem);
+  line-height:0.82;letter-spacing:-0.01em;text-transform:uppercase;
+  color:var(--white);
+  padding:0 40px;
+  pointer-events:none;
+}
+.hero-title-bg .line1{display:block;opacity:0;transform:translateY(60px)}
+.hero-title-bg .line2{
+  display:block;opacity:0;transform:translateY(60px);
+  -webkit-text-stroke:1.5px var(--white);color:transparent;
+  /* stagger: CUTS offset diagonally */
+  margin-left:clamp(3rem,10vw,10rem);
+}
+.hero-title-mobile{
+  display:none;
+  font-family:var(--cond);font-weight:900;font-size:clamp(4rem,18vw,7rem);
+  line-height:0.88;letter-spacing:0.01em;text-transform:uppercase;
+  color:var(--white);
+  text-shadow:0 2px 20px rgba(0,0,0,0.5);
+}
+.hero-title-mobile .offset{
+  display:block;
+  -webkit-text-stroke:1.5px var(--white);color:transparent;
+  padding-left:0.5em;
+}
+.hero-content{
+  position:relative;z-index:2;
+  width:100%;
+  display:flex;align-items:flex-end;justify-content:space-between;
+  /* extra bottom padding to clear the ticker */
+  padding:0 48px 110px;gap:40px;flex-wrap:wrap;
+}
+.hero-left{display:flex;flex-direction:column;gap:20px}
+.hero-tag{
+  font-family:var(--cond);font-size:0.75rem;font-weight:700;
+  letter-spacing:0.3em;text-transform:uppercase;
+  color:rgba(255,255,255,0.9);
+  text-shadow:0 1px 8px rgba(0,0,0,0.8);
+  opacity:0;transform:translateY(16px);
+}
+.hero-bracket{
+  font-family:var(--cond);font-size:clamp(0.9rem,1.8vw,1.2rem);font-weight:600;
+  letter-spacing:0.18em;text-transform:uppercase;color:var(--white);
+  border:1px solid rgba(255,255,255,0.5);padding:10px 20px;
+  background:rgba(0,0,0,0.3);backdrop-filter:blur(4px);
+  display:inline-block;width:fit-content;
+  opacity:0;transform:translateY(16px);
+}
+.hero-desc{
+  font-size:0.9rem;color:rgba(255,255,255,0.9);
+  max-width:380px;line-height:1.7;
+  text-shadow:0 1px 8px rgba(0,0,0,0.6);
+  opacity:0;transform:translateY(16px);
+}
+.hero-cta-wrap{
+  display:flex;align-items:flex-end;gap:32px;
+  opacity:0;transform:translateY(16px);
+}
+/* Editorial CTA button — replaces circle */
+.btn-hero{
+  display:inline-flex;align-items:center;gap:14px;
+  background:var(--white);color:var(--black);
+  padding:18px 36px;
+  font-family:var(--cond);font-size:1.05rem;font-weight:800;
+  letter-spacing:0.14em;text-transform:uppercase;
+  box-shadow:0 8px 40px rgba(0,0,0,0.5);
+  transition:transform 0.3s,background 0.3s;
+  white-space:nowrap;
+}
+.btn-hero:hover{transform:translateY(-3px);background:var(--gray)}
+.btn-hero .arr{font-size:1.2rem;transition:transform 0.3s}
+.btn-hero:hover .arr{transform:translate(3px,-3px)}
+/* Rating badge */
+.hero-badge{
+  display:flex;flex-direction:column;gap:6px;
+  padding-left:28px;
+  border-left:1px solid rgba(255,255,255,0.2);
+}
+.badge-score{
+  font-family:var(--cond);font-size:4rem;font-weight:900;
+  color:var(--white);line-height:0.9;
+  text-shadow:0 2px 12px rgba(0,0,0,0.5);
+}
+.badge-score sup{font-size:1.2rem;font-weight:600;opacity:0.5;vertical-align:super}
+.badge-stars{color:var(--white);font-size:0.7rem;letter-spacing:3px;opacity:0.8}
+.badge-meta{
+  font-family:var(--cond);font-size:0.65rem;font-weight:700;
+  letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.45);
+  line-height:1.6;
+}
+
+/* ── TICKER ── */
+.ticker{
+  background:var(--black);padding:16px 0;overflow:hidden;
+  /* Absolute inside hero — visible on first page */
+  position:absolute;bottom:0;left:0;right:0;z-index:3;
+  border-top:1px solid rgba(255,255,255,0.08);
+}
+.ticker-track{
+  display:flex;gap:0;width:max-content;
+  animation:ticker 22s linear infinite;
+}
+.ticker-item{
+  font-family:var(--cond);font-size:0.85rem;font-weight:700;
+  letter-spacing:0.18em;text-transform:uppercase;color:var(--white);
+  padding:0 28px;opacity:0.5;white-space:nowrap;
+}
+.ticker-item::before{content:'• '}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── GALLERY ── */
+#galerie{
+  background:var(--black);padding:110px 48px;
+}
+.gal-top{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:56px;flex-wrap:wrap;gap:20px;
+}
+.gal-top h2{
+  font-family:var(--cond);font-size:clamp(2.5rem,5vw,4.5rem);
+  font-weight:900;text-transform:uppercase;color:var(--white);line-height:0.9;
+}
+.gal-ig{
+  font-family:var(--cond);font-size:0.78rem;font-weight:700;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:rgba(255,255,255,0.4);
+  border-bottom:1px solid rgba(255,255,255,0.2);
+  padding-bottom:2px;transition:color 0.2s,border-color 0.2s;
+}
+.gal-ig:hover{color:var(--white);border-color:var(--white)}
+.gal-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+}
+.gal-item{overflow:hidden;aspect-ratio:1}
+.gal-item:nth-child(1){aspect-ratio:1/1.3}
+.gal-item:nth-child(4){aspect-ratio:1/1.3}
+.gal-item img{
+  width:100%;height:100%;object-fit:cover;
+  filter:grayscale(100%) brightness(0.8);
+  transition:filter 0.5s,transform 0.5s;
+}
+.gal-item:hover img{filter:grayscale(0) brightness(1);transform:scale(1.05)}
+
+/* ── ABOUT ── */
+#despre{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:600px;
+}
+.about-img-side{
+  position:relative;overflow:hidden;min-height:500px;
+}
+.about-img-side img{
+  width:100%;height:100%;object-fit:cover;
+  filter:grayscale(100%);
+  transition:transform 0.8s ease, filter 0.8s ease;
+}
+.about-img-side:hover img{transform:scale(1.03);filter:grayscale(0) brightness(1.05)}
+.about-txt-side{
+  padding:88px 64px;display:flex;flex-direction:column;justify-content:center;
+  background:var(--white);
+}
+.about-txt-side .lbl{
+  font-family:var(--cond);font-size:0.65rem;font-weight:700;
+  letter-spacing:0.35em;text-transform:uppercase;color:var(--mid);
+  margin-bottom:20px;display:block;
+}
+.about-txt-side h2{
+  font-family:var(--cond);font-size:clamp(2.2rem,4vw,4rem);font-weight:900;
+  text-transform:uppercase;line-height:0.92;letter-spacing:0.01em;margin-bottom:40px;
+}
+.about-txt-side h2 .stagger{
+  display:block;
+  margin-left:clamp(2rem,6vw,5rem);
+  -webkit-text-stroke:1.5px var(--black);
+  color:transparent;
+  font-size:clamp(2.5rem,5vw,5rem);
+}
+/* Stats vertical */
+.about-stats-v{
+  display:flex;flex-direction:column;gap:0;
+  border-top:1px solid var(--border);
+}
+.astat-row{
+  display:flex;align-items:baseline;justify-content:space-between;
+  padding:18px 0;border-bottom:1px solid var(--border);
+  gap:16px;
+}
+.astat-big{
+  font-family:var(--cond);font-size:2.2rem;font-weight:900;
+  color:var(--black);line-height:1;flex-shrink:0;
+}
+.astat-unit{font-size:1rem;font-weight:600;opacity:0.5}
+.astat-sub{
+  font-family:var(--cond);font-size:0.72rem;font-weight:600;
+  letter-spacing:0.1em;text-transform:uppercase;color:var(--mid);
+  text-align:right;
+}
+/* Reviews slider */
+.reviews-slider{
+  margin-top:36px;overflow:hidden;position:relative;
+}
+.reviews-track{
+  display:flex;gap:0;
+  animation:revslide 12s ease-in-out infinite;
+}
+.review-card{
+  min-width:100%;padding:24px;
+  background:var(--gray);
+  display:flex;flex-direction:column;gap:10px;
+}
+.rev-stars{color:var(--black);font-size:0.9rem;letter-spacing:2px}
+.rev-text{
+  font-size:0.85rem;color:var(--black);line-height:1.7;
+  font-style:italic;
+}
+.rev-name{
+  font-family:var(--cond);font-size:0.68rem;font-weight:700;
+  letter-spacing:0.14em;text-transform:uppercase;color:var(--mid);
+}
+@keyframes revslide{
+  0%,30%{transform:translateX(0)}
+  33%,63%{transform:translateX(-100%)}
+  66%,96%{transform:translateX(-200%)}
+  99%,100%{transform:translateX(0)}
+}
+
+/* ── SERVICES ── */
+#servicii{padding:110px 0 110px}
+.svc-header{
+  padding:0 48px 56px;
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;
+  align-items:end;
+  border-bottom:1px solid var(--border);
+  margin-bottom:0;
+}
+.svc-header .lbl{
+  font-family:var(--cond);font-size:0.65rem;font-weight:700;
+  letter-spacing:0.35em;text-transform:uppercase;color:var(--mid);
+  margin-bottom:16px;display:block;
+}
+.svc-header h2{
+  font-family:var(--cond);font-size:clamp(2.5rem,5vw,4.5rem);
+  font-weight:900;text-transform:uppercase;line-height:0.92;
+}
+.svc-header h2 .s2{
+  display:block;
+  margin-left:clamp(1.5rem,4vw,3.5rem);
+}
+.svc-header h2 .s3{
+  display:block;
+  margin-left:clamp(3rem,8vw,7rem);
+  -webkit-text-stroke:1.5px var(--black);
+  color:transparent;
+}
+.svc-header p{
+  font-family:var(--cond);font-size:1rem;font-weight:600;
+  letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--mid);line-height:1.6;max-width:360px;align-self:end;
+  border-left:2px solid var(--border);padding-left:16px;
+}
+
+/* Horizontal scroll cards */
+.svc-scroll-wrap{
+  overflow-x:auto;overflow-y:visible;
+  scrollbar-width:none;-ms-overflow-style:none;
+  padding:0 48px;
+  cursor:grab;
+}
+.svc-scroll-wrap::-webkit-scrollbar{display:none}
+.svc-scroll-wrap:active{cursor:grabbing}
+.svc-cards{
+  display:flex;gap:2px;
+  width:max-content;
+  padding:0;
+  margin-top:0;
+}
+.svc-card{
+  width:280px;flex-shrink:0;
+  display:flex;flex-direction:column;
+  background:var(--white);
+  border:1px solid var(--border);
+  overflow:hidden;
+  transition:transform 0.3s;
+}
+.svc-card:hover{transform:translateY(-4px)}
+.svc-card-img{
+  width:100%;height:200px;overflow:hidden;position:relative;
+}
+.svc-card-img img{
+  width:100%;height:100%;object-fit:cover;
+  filter:grayscale(100%);
+  transition:filter 0.5s,transform 0.5s;
+}
+.svc-card:hover .svc-card-img img{filter:grayscale(0);transform:scale(1.05)}
+.svc-card-body{
+  padding:24px;display:flex;flex-direction:column;gap:8px;flex:1;
+}
+.svc-card-n{
+  font-family:var(--cond);font-size:0.65rem;font-weight:700;
+  letter-spacing:0.14em;color:var(--mid);
+}
+.svc-card-name{
+  font-family:var(--cond);font-size:1.4rem;font-weight:800;
+  text-transform:uppercase;letter-spacing:0.04em;line-height:1;
+}
+.svc-card-desc{
+  font-size:0.78rem;color:var(--mid);line-height:1.6;flex:1;
+}
+.svc-card-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:16px;padding-top:16px;border-top:1px solid var(--border);
+}
+.svc-card-price{
+  font-family:var(--cond);font-size:1.6rem;font-weight:900;
+}
+.svc-card-book{
+  font-family:var(--cond);font-size:0.72rem;font-weight:700;
+  letter-spacing:0.1em;text-transform:uppercase;
+  background:var(--black);color:var(--white);
+  padding:8px 16px;
+  transition:background 0.2s;
+}
+.svc-card-book:hover{background:#333}
+
+/* Scroll hint */
+.svc-scroll-hint{
+  padding:20px 48px 0;
+  font-family:var(--cond);font-size:0.65rem;font-weight:600;
+  letter-spacing:0.14em;text-transform:uppercase;color:var(--mid);
+  display:flex;align-items:center;gap:8px;
+}
+.svc-scroll-hint::after{content:'→';font-size:0.9rem}
+
+/* ── PROGRAM ── */
+#program{
+  padding:110px 48px;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;
+}
+.prog-title{
+  font-family:var(--cond);font-size:clamp(2.5rem,5vw,4.5rem);
+  font-weight:900;text-transform:uppercase;line-height:0.9;
+  margin-top:16px;margin-bottom:28px;
+}
+.prog-title .stg{
+  display:block;
+  margin-left:clamp(2rem,5vw,4rem);
+  -webkit-text-stroke:1.5px var(--black);
+  color:transparent;
+}
+/* 3-step staircase for VINO / LA / NOI. */
+.prog-title .stg2{
+  display:block;
+  margin-left:clamp(1.5rem,4vw,3rem);
+}
+.prog-title .stg3{
+  display:block;
+  margin-left:clamp(3rem,8vw,6rem);
+  font-size:clamp(3.5rem,7vw,7rem);
+  line-height:0.85;
+  -webkit-text-stroke:2px var(--black);
+  color:transparent;
+  letter-spacing:-0.02em;
+}
+.h-list{list-style:none;border-top:1px solid var(--border)}
+.h-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 0;border-bottom:1px solid var(--border);
+}
+.h-day{font-family:var(--cond);font-size:0.85rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid)}
+.h-time{font-family:var(--cond);font-size:1.25rem;font-weight:700}
+.h-off{font-family:var(--cond);font-size:0.85rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid)}
+
+/* Contact + Map */
+.contact-col{display:flex;flex-direction:column;gap:0}
+.loc-list{display:flex;flex-direction:column;gap:24px;margin-top:20px;margin-bottom:28px}
+.loc-item{display:flex;flex-direction:column;gap:6px}
+.loc-lbl{font-family:var(--cond);font-size:0.62rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--mid)}
+.loc-val{font-family:var(--cond);font-size:1.3rem;font-weight:700;line-height:1.3}
+.loc-val a{transition:color 0.2s}.loc-val a:hover{color:var(--mid)}
+.map-wrap{
+  width:100%;height:240px;overflow:hidden;
+  border:1px solid var(--border);
+}
+.map-wrap iframe{width:100%;height:100%;border:0;filter:grayscale(100%);transition:filter 0.6s ease}
+.map-wrap:hover iframe{filter:grayscale(0)}
+
+/* ── FINAL CTA ── */
+#cta{
+  background:var(--black);padding:140px 48px;
+}
+.cta-lbl{
+  font-family:var(--cond);font-size:0.82rem;font-weight:700;
+  letter-spacing:0.3em;text-transform:uppercase;
+  color:rgba(255,255,255,0.4);display:block;margin-bottom:24px;
+}
+.cta-h{
+  font-family:var(--cond);font-size:clamp(3.5rem,8vw,9rem);
+  font-weight:900;text-transform:uppercase;color:var(--white);
+  line-height:0.88;letter-spacing:0.01em;
+}
+.cta-h em{font-style:italic;font-weight:300;color:rgba(255,255,255,0.9)}
+.cta-h .cta-secondary{
+  font-size:clamp(1.5rem,3.5vw,4rem);font-weight:300;font-style:normal;
+  color:rgba(255,255,255,0.2);display:block;margin-top:10px;
+}
+.cta-sub{
+  font-family:var(--cond);font-size:1rem;font-weight:600;
+  letter-spacing:0.06em;text-transform:uppercase;
+  color:rgba(255,255,255,0.3);
+  margin-top:32px;max-width:520px;line-height:1.6;
+}
+.cta-bottom{
+  display:flex;align-items:center;gap:40px;margin-top:56px;flex-wrap:wrap;
+}
+.btn-cta-main{
+  display:inline-flex;align-items:center;gap:20px;
+  background:var(--white);color:var(--black);
+  padding:22px 52px;
+  font-family:var(--cond);font-size:1.15rem;font-weight:800;
+  letter-spacing:0.14em;text-transform:uppercase;
+  box-shadow:0 8px 48px rgba(255,255,255,0.1);
+  transition:transform 0.3s,background 0.3s;
+  white-space:nowrap;
+}
+.btn-cta-main:hover{transform:translateY(-3px);background:var(--gray)}
+.btn-cta-main .arr{font-size:1.3rem;transition:transform 0.3s}
+.btn-cta-main:hover .arr{transform:translate(3px,-3px)}
+.cta-tel{
+  font-family:var(--cond);font-size:1.6rem;font-weight:700;
+  color:rgba(255,255,255,0.3);
+  transition:color 0.2s;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+  padding-bottom:2px;
+}
+.cta-tel:hover{color:var(--white);border-color:rgba(255,255,255,0.4)}
+
+/* ── FLOATING CTA ── */
+.float-cta{
+  position:fixed;bottom:28px;right:28px;z-index:850;
+  background:var(--black);color:var(--white);
+  padding:15px 28px;
+  font-family:var(--cond);font-size:0.88rem;font-weight:800;
+  letter-spacing:0.12em;text-transform:uppercase;
+  box-shadow:0 6px 32px rgba(0,0,0,0.35);
+  display:flex;align-items:center;gap:10px;
+  transform:translateY(80px);opacity:0;
+  transition:transform 0.4s ease,opacity 0.4s ease,background 0.2s;
+  white-space:nowrap;
+}
+.float-cta.visible{transform:translateY(0);opacity:1}
+.float-cta:hover{background:#333}
+.float-cta .f-arr{font-size:1rem;transition:transform 0.2s}
+.float-cta:hover .f-arr{transform:translate(2px,-2px)}
+
+/* ── FOOTER ── */
+footer{
+  padding:32px 48px;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:16px;
+}
+.f-brand{font-family:var(--cond);font-size:1.1rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em}
+.f-copy{font-size:0.72rem;color:var(--mid)}
+.f-links{display:flex;gap:24px}
+.f-links a{font-family:var(--cond);font-size:0.7rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--mid);transition:color 0.2s}
+.f-links a:hover{color:var(--black)}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 0.8s ease,transform 0.8s ease}
+.rv.on{opacity:1;transform:translateY(0)}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}
+.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}
+
+/* ── DESKTOP HERO FIX ── */
+@media(min-width:769px){
+  /* Lock hero to exactly 100vh so FRESH/CUTS absolute stays anchored to viewport bottom */
+  #hero{
+    height:100vh;
+  }
+  /* hero-content static so absolute children anchor to #hero, not to it */
+  .hero-content{
+    position:static;
+    padding:0;
+  }
+  /* Place hero-left just above the FRESH letters (FRESH top ≈ 29.5vw from bottom) */
+  .hero-left{
+    position:absolute;
+    z-index:2;
+    left:48px;
+    bottom:calc(30vw + 40px);
+  }
+  /* Move CTA + rating to right side, vertically centered */
+  .hero-cta-wrap{
+    position:absolute;
+    z-index:2;
+    right:48px;
+    top:42%;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:24px;
+  }
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .btn-cta-main{padding:18px 36px}
+  #despre{grid-template-columns:1fr}
+  .about-img-side{min-height:360px}
+  .about-txt-side{padding:64px 48px}
+  .svc-header{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  nav{padding:16px 24px;grid-template-columns:auto 1fr auto}
+  nav.solid{padding:12px 24px}
+  .nav-links,.nav-book{display:none}
+  .nav-cta-mob{display:inline-block}
+  .ham{display:flex}
+
+  /* Hero mobile */
+  .hero-title-bg{display:none}
+  .hero-title-mobile{display:block}
+  #hero{align-items:center;padding-top:80px}
+  .hero-content{
+    padding:0 24px 100px;
+    flex-direction:column;align-items:flex-start;
+    justify-content:flex-end;gap:20px;
+    height:100%;
+  }
+  .hero-cta-wrap{align-items:center}
+  .btn-hero{padding:14px 24px;font-size:0.9rem}
+
+  #galerie{padding:72px 24px}
+  .gal-grid{grid-template-columns:1fr 1fr}
+  .gal-item:nth-child(1),.gal-item:nth-child(4){aspect-ratio:1}
+
+  /* About mobile */
+  #despre{grid-template-columns:1fr}
+  .about-img-side{min-height:280px}
+  .about-txt-side{padding:48px 24px}
+
+  #servicii{padding:72px 0 72px}
+  .svc-header{padding:0 24px 40px;grid-template-columns:1fr}
+  .svc-scroll-wrap{padding:0 24px}
+  .svc-scroll-hint{padding:16px 24px 0}
+  .svc-card{width:240px}
+
+  #program{grid-template-columns:1fr;padding:72px 24px;gap:60px}
+
+  #cta{padding:88px 24px}
+  .cta-bottom{flex-direction:column;align-items:flex-start;gap:28px}
+  .btn-cta-main{padding:16px 28px;font-size:0.95rem}
+  .cta-tel{font-size:1.2rem}
+
+  footer{padding:28px 24px}
+}
+@media(max-width:480px){
+  .svc-card{width:220px}
+}
+</style>
+</head>
+<body>
+
+<!-- FLOATING CTA -->
+<a href="https://wa.me/40773374897?text=Bună%2C%20vreau%20să%20fac%20o%20programare!" class="float-cta" id="floatCta">
+  <span>Programează-te</span>
+  <span class="f-arr">↗</span>
+</a>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <a href="#galerie">[ Lucrări ]</a>
+  <a href="#despre">[ Despre ]</a>
+  <a href="#servicii">[ Servicii ]</a>
+  <a href="#program">[ Program ]</a>
+  <a href="https://wa.me/40773374897?text=Bună%2C%20vreau%20să%20fac%20o%20programare!" class="mob-book">Programează-te acum ↗</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">
+    <img src="assets/logo.png" alt="" id="navLogo" onerror="this.style.display='none'">
+    <span class="nav-logo-txt">Fresh Cuts</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#galerie">Lucrări</a></li>
+    <li><a href="#despre">Despre</a></li>
+    <li><a href="#servicii">Servicii</a></li>
+    <li><a href="#program">Program</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:16px">
+    <a href="https://wa.me/40773374897?text=Bună%2C%20vreau%20să%20fac%20o%20programare!" class="nav-book">Programează-te acum ↗</a>
+    <a href="https://wa.me/40773374897?text=Bună%2C%20vreau%20să%20fac%20o%20programare!" class="nav-cta-mob">Programează-te ↗</a>
+    <button class="ham" id="ham"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-photo">
+    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1600&q=90" alt="Fresh Cuts Barbershop">
+  </div>
+
+  <div class="hero-title-bg" aria-hidden="true">
+    <span class="line1">FRESH</span>
+    <span class="line2">CUTS.</span>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-left">
+      <span class="hero-tag">Turda, Cluj &nbsp;·&nbsp; Est. 2023</span>
+      <div class="hero-title-mobile">FRESH<br><span class="offset">CUTS.</span></div>
+      <div class="hero-bracket">[ Barbershop Premium în Turda ]</div>
+      <p class="hero-desc">
+        Programare rapidă, fără cozi, fără surprize.<br>Precizie și rezultate care vorbesc de la sine.
+      </p>
+    </div>
+
+    <div class="hero-cta-wrap">
+      <a href="https://wa.me/40773374897?text=Bună%2C%20vreau%20să%20fac%20o%20programare!" class="btn-hero">
+        <span>Programează acum</span>
+        <span class="arr">↗</span>
+      </a>
+      <div class="hero-badge">
+        <span class="badge-score">8.9<sup>/10</sup></span>
+        <span class="badge-stars">★★★★★</span>
+        <span class="badge-meta">205 recenzii · TOP 100 RO</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TICKER — inside hero, visible on first page -->
+  <div class="ticker">
+    <div class="ticker-track" id="tickerTrack">
+      <span class="ticker-item">Haircut</span>
+      <span class="ticker-item">Fade</span>
+      <span class="ticker-item">Barbă</span>
+      <span class="ticker-item">Precizie</span>
+      <span class="ticker-item">Stil</span>
+      <span class="ticker-item">Calitate</span>
+      <span class="ticker-item">Rezultat</span>
+      <span class="ticker-item">Tunsoare</span>
+      <span class="ticker-item">Fresh Cuts</span>
+      <span class="ticker-item">Turda</span>
+      <span class="ticker-item">TOP 100</span>
+      <span class="ticker-item">Haircut</span>
+      <span class="ticker-item">Fade</span>
+      <span class="ticker-item">Barbă</span>
+      <span class="ticker-item">Precizie</span>
+      <span class="ticker-item">Stil</span>
+      <span class="ticker-item">Calitate</span>
+      <span class="ticker-item">Rezultat</span>
+      <span class="ticker-item">Tunsoare</span>
+      <span class="ticker-item">Fresh Cuts</span>
+      <span class="ticker-item">Turda</span>
+      <span class="ticker-item">TOP 100</span>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY (moved up — social proof first) -->
+<section id="galerie">
+  <div class="gal-top rv">
+    <h2>VEZI<br>LUCRĂRILE<br>NOASTRE</h2>
+    <a href="https://www.tiktok.com/@freshcuts_12" target="_blank" rel="noopener" class="gal-ig">
+      Mai mult pe TikTok ↗
+    </a>
+  </div>
+  <div class="gal-grid rv d1">
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=85" alt="" loading="lazy">
+    </div>
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&q=85" alt="" loading="lazy">
+    </div>
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&q=85" alt="" loading="lazy">
+    </div>
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=85" alt="" loading="lazy">
+    </div>
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&q=85" alt="" loading="lazy">
+    </div>
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&q=85" alt="" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT (stats + reviews) -->
+<section id="despre">
+  <div class="about-img-side rv">
+    <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=800&q=90" alt="Fresh Cuts interior" loading="lazy">
+  </div>
+  <div class="about-txt-side">
+    <span class="lbl rv">— Din 2023</span>
+    <h2 class="rv d1">UN SINGUR<br><span class="stagger">STANDARD.</span></h2>
+
+    <div class="about-stats-v rv d2">
+      <div class="astat-row">
+        <span class="astat-big">TOP 100</span>
+        <span class="astat-sub">Barbershop-uri din România</span>
+      </div>
+      <div class="astat-row">
+        <span class="astat-big">8.9<span class="astat-unit">/10</span></span>
+        <span class="astat-sub">Rating mediu</span>
+      </div>
+      <div class="astat-row">
+        <span class="astat-big">205+</span>
+        <span class="astat-sub">Recenzii Google</span>
+      </div>
+    </div>
+
+    <div class="reviews-slider rv d3">
+      <div class="reviews-track">
+        <div class="review-card">
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-text">"Cel mai bun barbershop din Turda. Profesionalism de top, ies de fiecare dată exact cum mi-am dorit!"</p>
+          <span class="rev-name">— Andrei M. · Google</span>
+        </div>
+        <div class="review-card">
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-text">"Băieți serioși, rezultate impecabile. Merg de 2 ani și nu m-am dezamăgit niciodată."</p>
+          <span class="rev-name">— Cristi B. · Google</span>
+        </div>
+        <div class="review-card">
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-text">"Atmosferă relaxantă, prețuri corecte și cel mai bun fade din Cluj. Recomand cu încredere!"</p>
+          <span class="rev-name">— Mihai T. · Google</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES (horizontal scroll cards) -->
+<section id="servicii">
+  <div class="svc-header">
+    <div>
+      <span class="lbl rv">— Servicii</span>
+      <h2 class="rv d1">CELE MAI<br><span class="s2">POPULARE</span><span class="s3">SERVICII</span></h2>
+    </div>
+    <p class="rv d2">Alege serviciul tău. Rezervă direct pe WhatsApp în 30 de secunde.</p>
+  </div>
+
+  <div class="svc-scroll-hint rv">Scroll pentru mai multe</div>
+
+  <div class="svc-scroll-wrap" id="svcScroll">
+    <div class="svc-cards">
+      <div class="svc-card rv">
+        <div class="svc-card-img">
+          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400&q=85" alt="Tuns Clasic" loading="lazy">
+        </div>
+        <div class="svc-card-body">
+          <span class="svc-card-n">[ 01 ]</span>
+          <div class="svc-card-name">Tuns Clasic</div>
+          <div class="svc-card-desc">Adaptat formei feței, îngrijit la fiecare detaliu. Rezultat curat și elegant.</div>
+          <div class="svc-card-footer">
+            <span class="svc-card-price">50 lei</span>
+            <a href="https://wa.me/40773374897?text=Bună%2C%20vreau%20să%20rezerv%20Tuns%20Clasic" class="svc-card-book">Rezervă ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-card rv d1">
+        <div class="svc-card-img">
+          <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=400&q=85" alt="Fade" loading="lazy">
+        </div>
+        <div class="svc-card-body">
+          <span class="svc-card-n">[ 02 ]</span>
+          <div class="svc-card-name">Fade & Degradé</div>
+          <div class="svc-card-desc">Tranziție fluidă, modernă, definită la milimetru. Stilul care atrage atenția.</div>
+          <div class="svc-card-footer">
+            <span class="svc-card-price">50 lei</span>
+            <a href="https://wa.me/40773374897?text=Bună%2C%20vreau%20să%20rezerv%20Fade" class="svc-card-book">Rezervă ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-card rv d2">
+        <div class="svc-card-img">
+          <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=400&q=85" alt="Tuns + Contur" loading="lazy">
+        </div>
+        <div class="svc-card-body">
+          <span class="svc-card-n">[ 03 ]</span>
+          <div class="svc-card-name">Tuns + Contur</div>
+          <div class="svc-card-desc">Finisaj de precizie la tâmple, ceafă și linie de păr. Detaliu care face diferența.</div>
+          <div class="svc-card-footer">
+            <span class="svc-card-price">50 lei</span>
+            <a href="https://wa.me/40773374897?text=Bună%2C%20vreau%20să%20rezerv%20Tuns%20%2B%20Contur" class="svc-card-book">Rezervă ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-card rv d3">
+        <div class="svc-card-img">
+          <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=400&q=85" alt="Barbă" loading="lazy">
+        </div>
+        <div class="svc-card-body">
+          <span class="svc-card-n">[ 04 ]</span>
+          <div class="svc-card-name">Barbă Completă</div>
+          <div class="svc-card-desc">Modelare și finisare completă. Contur perfect, piele catifelată.</div>
+          <div class="svc-card-footer">
+            <span class="svc-card-price">50 lei</span>
+            <a href="https://wa.me/40773374897?text=Bună%2C%20vreau%20să%20rezerv%20Barbă" class="svc-card-book">Rezervă ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-card rv d4">
+        <div class="svc-card-img">
+          <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=400&q=85" alt="Tuns + Barbă" loading="lazy">
+        </div>
+        <div class="svc-card-body">
+          <span class="svc-card-n">[ 05 ]</span>
+          <div class="svc-card-name">Tuns + Barbă</div>
+          <div class="svc-card-desc">Pachetul complet — un singur look coerent, de la cap la barbă.</div>
+          <div class="svc-card-footer">
+            <span class="svc-card-price">50 lei</span>
+            <a href="https://wa.me/40773374897?text=Bună%2C%20vreau%20să%20rezerv%20Tuns%20%2B%20Barbă" class="svc-card-book">Rezervă ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-card rv">
+        <div class="svc-card-img">
+          <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=400&q=85" alt="Menținere" loading="lazy">
+        </div>
+        <div class="svc-card-body">
+          <span class="svc-card-n">[ 06 ]</span>
+          <div class="svc-card-name">Menținere Look</div>
+          <div class="svc-card-desc">Contur rapid — revino fresh oricând. Același rezultat, timp mai scurt.</div>
+          <div class="svc-card-footer">
+            <span class="svc-card-price">50 lei</span>
+            <a href="https://wa.me/40773374897?text=Bună%2C%20vreau%20să%20rezerv%20Menținere" class="svc-card-book">Rezervă ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAM + CONTACT -->
+<section id="program">
+  <div>
+    <span class="lbl rv">— Program</span>
+    <h2 class="prog-title rv d1">CÂND NE<br><span class="stg">GĂSEȘTI.</span></h2>
+    <ul class="h-list rv d2">
+      <li class="h-row">
+        <span class="h-day">Luni — Vineri</span>
+        <span class="h-time">10:00 — 18:00</span>
+      </li>
+      <li class="h-row">
+        <span class="h-day">Sâmbătă</span>
+        <span class="h-time">09:00 — 14:00</span>
+      </li>
+      <li class="h-row">
+        <span class="h-day">Duminică</span>
+        <span class="h-off">Închis</span>
+      </li>
+    </ul>
+  </div>
+  <div class="contact-col">
+    <span class="lbl rv d1">— Contact</span>
+    <h2 class="prog-title rv d2">VINO<br><span class="stg2">LA</span><span class="stg3">NOI.</span></h2>
+    <div class="loc-list rv d3">
+      <div class="loc-item">
+        <span class="loc-lbl">Adresă</span>
+        <span class="loc-val">Calea Victoriei 5C<br>Turda, Cluj</span>
+      </div>
+      <div class="loc-item">
+        <span class="loc-lbl">Telefon</span>
+        <span class="loc-val"><a href="tel:+40773374897">0773 374 897</a></span>
+      </div>
+    </div>
+    <div class="map-wrap rv d4">
+      <iframe
+        src="https://maps.google.com/maps?q=Calea+Victoriei+5C,+Turda,+Cluj,+Romania&output=embed"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Fresh Cuts Barbershop pe hartă">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta">
+  <span class="cta-lbl rv">— Programare</span>
+  <h2 class="cta-h rv d1">
+    EȘTI GATA<br>SĂ FII <em>FRESH?</em>
+    <span class="cta-secondary">Fii fresh din nou.</span>
+  </h2>
+  <p class="cta-sub rv d2">Programare în 30 de secunde. Direct pe WhatsApp, fără formulare, fără așteptare.</p>
+  <div class="cta-bottom rv d3">
+    <a href="https://wa.me/40773374897?text=Bună%2C%20vreau%20să%20fac%20o%20programare!" class="btn-cta-main">
+      <span>Programează acum</span>
+      <span class="arr">↗</span>
+    </a>
+    <a href="tel:+40773374897" class="cta-tel">0773 374 897</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-brand">Fresh Cuts Barbershop</div>
+  <div class="f-copy">© 2025 · Calea Victoriei 5C, Turda</div>
+  <div class="f-links">
+    <a href="https://www.tiktok.com/@freshcuts_12" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://www.facebook.com/people/Fresh-Cuts-Barbershop" target="_blank" rel="noopener">Facebook</a>
+  </div>
+</footer>
+
+<script>
+/* NAV */
+const nav = document.getElementById('nav');
+const floatCta = document.getElementById('floatCta');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('solid',scrollY>60);
+  floatCta.classList.toggle('visible',scrollY>window.innerHeight*0.7);
+},{passive:true});
+
+/* HAMBURGER */
+const ham = document.getElementById('ham');
+const mob = document.getElementById('mobMenu');
+ham.addEventListener('click',()=>{
+  const o = ham.classList.toggle('open');
+  mob.style.display = o ? 'flex' : 'none';
+  requestAnimationFrame(()=>{ o ? mob.classList.add('open') : mob.classList.remove('open'); });
+  document.body.style.overflow = o ? 'hidden' : '';
+});
+mob.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  ham.classList.remove('open');mob.style.display='none';mob.classList.remove('open');document.body.style.overflow='';
+}));
+
+/* HERO ANIMATION */
+window.addEventListener('load',()=>{
+  const els = [
+    {el:document.querySelector('.hero-tag'),    d:200},
+    {el:document.querySelector('.hero-title-bg .line1'), d:400},
+    {el:document.querySelector('.hero-title-bg .line2'), d:600},
+    {el:document.querySelector('.hero-bracket'), d:700},
+    {el:document.querySelector('.hero-desc'),    d:900},
+    {el:document.querySelector('.hero-cta-wrap'),d:1100},
+  ];
+  els.forEach(({el,d})=>{
+    if(!el)return;
+    setTimeout(()=>{
+      el.style.transition='opacity 0.8s ease, transform 0.8s ease';
+      el.style.opacity='1';
+      el.style.transform='translateY(0)';
+    },d);
+  });
+});
+
+/* SCROLL REVEAL */
+const obs = new IntersectionObserver(e=>{
+  e.forEach(x=>{ if(x.isIntersecting){x.target.classList.add('on');obs.unobserve(x.target);} });
+},{threshold:0.06,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+/* SERVICE CARDS DRAG SCROLL */
+const wrap = document.getElementById('svcScroll');
+if(wrap){
+  let isDown=false,startX,scrollLeft;
+  wrap.addEventListener('mousedown',e=>{isDown=true;startX=e.pageX-wrap.offsetLeft;scrollLeft=wrap.scrollLeft});
+  wrap.addEventListener('mouseleave',()=>isDown=false);
+  wrap.addEventListener('mouseup',()=>isDown=false);
+  wrap.addEventListener('mousemove',e=>{
+    if(!isDown)return;e.preventDefault();
+    const x=e.pageX-wrap.offsetLeft;
+    wrap.scrollLeft=scrollLeft-(x-startX)*1.2;
+  });
+}
+
+/* SMOOTH SCROLL */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}
+  });
+});
+</script>
+</body>
+</html>
