@@ -1125,8 +1125,13 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
 if(window.matchMedia('(hover:none)').matches){
   const colorTargets=document.querySelectorAll('.gal-item,.about-img-side,.svc-card');
   const colorObs=new IntersectionObserver(e=>{
-    e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('color-in');colorObs.unobserve(x.target);}});
-  },{threshold:0.35});
+    e.forEach(x=>{
+      if(x.isIntersecting){
+        colorObs.unobserve(x.target);
+        setTimeout(()=>x.target.classList.add('color-in'),200);
+      }
+    });
+  },{threshold:0.6,rootMargin:'0px 0px -40px 0px'});
   colorTargets.forEach(el=>colorObs.observe(el));
 }
 </script>
