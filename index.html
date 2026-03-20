@@ -654,18 +654,18 @@ footer{
   .gal-item:nth-child(1),.gal-item:nth-child(4){aspect-ratio:1}
 
   /* About mobile */
-  #despre{grid-template-columns:1fr}
+  #despre{grid-template-columns:1fr;overflow:hidden}
   .about-img-side{min-height:280px}
-  .about-txt-side{padding:48px 24px}
+  .about-txt-side{padding:48px 24px;width:100%;overflow:hidden}
+  .astat-row{flex-wrap:wrap;gap:6px}
+  .astat-big{flex-shrink:0;min-width:0}
+  .astat-sub{width:100%;text-align:left;font-size:0.6rem;letter-spacing:0.06em}
 
   #servicii{padding:72px 0 72px}
   .svc-header{padding:0 24px 40px;grid-template-columns:1fr}
   .svc-scroll-wrap{padding:0 24px}
   .svc-scroll-hint{padding:16px 24px 0}
   .svc-card{width:240px}
-
-  .astat-big{flex-shrink:1;min-width:0}
-  .astat-sub{min-width:0;word-break:break-word}
 
   #program{grid-template-columns:1fr;padding:72px 24px;gap:60px}
 
